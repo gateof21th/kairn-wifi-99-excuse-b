@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """The router explains itself at 99 percent."""
 
-from pathlib import Path
-
 EXCUSE = (
     "That last 1% was a firmware update replacing me with a model "
     "with 'AI' printed on the box, so I have filed this outage under "
@@ -11,7 +9,10 @@ EXCUSE = (
 
 
 def main() -> None:
-    Path(__file__).resolve().parent.mkdir(parents=True, exist_ok=True)
+    # Gate: exactly one line, 1-180 characters. Fail loudly rather
+    # than print an entry the gate would reject.
+    assert "\n" not in EXCUSE, "excuse must be a single line"
+    assert 1 <= len(EXCUSE) <= 180, f"excuse is {len(EXCUSE)} chars"
     print(EXCUSE)
 
 

@@ -15,4 +15,7 @@ filed under self-preservation.
 python3 main.py
 ```
 
-Prints exactly one line, at most 180 characters.
+Prints exactly one line of 1–180 characters. The script self-checks
+both constraints before printing and exits non-zero if the excuse
+ever drifts outside the gate, so a bad edit fails here instead of at
+submission time.
